@@ -91,3 +91,21 @@ h2 { margin: 2rem 0 1rem; }
   .nav { flex-direction: column; gap: .5rem; }
   h1 { font-size: 1.8rem; }
 }
+
+.book-search {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 18px;
+  margin: 20px 0;
+  border: 1px solid #999;
+  border-radius: 10px;
+  font-size: 16px;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.book-search:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px #3b82f633;
+}
