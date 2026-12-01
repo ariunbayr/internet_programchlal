@@ -8,6 +8,7 @@ export default function Nav() {
         <Link href="/">Нүүр</Link>
         <Link href="/books">Номнууд</Link>
         <Link href="/about">Бидний тухай</Link>
+        <Link href="/register">Бүртгүүлэх</Link>
       </nav>
     </header>
   );

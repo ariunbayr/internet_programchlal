@@ -109,3 +109,40 @@ h2 { margin: 2rem 0 1rem; }
   border-color: #3b82f6;
   box-shadow: 0 0 0 2px #3b82f633;
 }
+/* ===== Register form ===== */
+.form-wrap { max-width: 480px; }
+.form-wrap > p { margin-bottom: 1.5rem; }
+
+.form { display: flex; flex-direction: column; gap: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: .3rem; }
+.field label { font-weight: 600; }
+
+.field input,
+.field select {
+  padding: .6rem .8rem; font: inherit;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+}
+.field input:focus-visible,
+.field select:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] { border-color: #c0302a; border-width: 2px; }
+
+.error-text { font-size: .88rem; }
+.light .error-text { color: #c0302a; }
+.dark .error-text { color: #ff7b72; }
+
+.form-actions { display: flex; gap: .8rem; margin-top: .5rem; }
+button.btn { border: none; cursor: pointer; font: inherit; font-weight: 600; }
+.btn-secondary {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: .7rem 1.4rem; font: inherit; cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--accent); }
+
+.success {
+  background: var(--card); border: 2px solid #3fa66b;
+  padding: .9rem 1rem; border-radius: 6px; margin-bottom: 1.2rem;
+}
