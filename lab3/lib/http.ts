@@ -14,11 +14,26 @@ export function cookieOptions(maxAge: number = COOKIE_MAX_AGE) {
   };
 }
 
-function allowedOrigins(): string[] {
-  return (process.env.APP_ORIGIN ?? "")
+function allowedOrigins(req?: NextRequest): string[] {
+  const list = new Set<string>([
+    "http://localhost:3000",
+    "https://internet-programchlal.vercel.app",
+  ]);
+
+  if (req?.nextUrl?.origin) {
+    list.add(req.nextUrl.origin);
+  }
+
+  const fromEnv = (process.env.APP_ORIGIN ?? "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+
+  for (const o of fromEnv) {
+    list.add(o);
+  }
+
+  return Array.from(list);
 }
 
 // Browser-оос ирсэн Origin allowlist-д байх ёстой.
@@ -26,13 +41,13 @@ function allowedOrigins(): string[] {
 export function isOriginAllowed(req: NextRequest): boolean {
   const origin = req.headers.get("origin");
   if (!origin) return true;
-  return allowedOrigins().includes(origin);
+  return allowedOrigins(req).includes(origin);
 }
 
 function corsHeaders(req: NextRequest): Headers {
   const h = new Headers();
   const origin = req.headers.get("origin");
-  if (origin && allowedOrigins().includes(origin)) {
+  if (origin && allowedOrigins(req).includes(origin)) {
     h.set("Access-Control-Allow-Origin", origin);
     h.set("Access-Control-Allow-Credentials", "true");
     h.set("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
